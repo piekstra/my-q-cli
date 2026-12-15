@@ -61,8 +61,8 @@ $ myq auth login --email-op op://VAULT/ITEM/username --op op://VAULT/ITEM/passwo
 That exits 3 with the sign-in parked when myQ wants a code. Get the code from the owner
 or, when myQ emails it, their mailbox, and finish with `printf '%s' "$CODE" | myq auth login --code -`.
 
-If `op` or a keychain read hangs or times out, the owner was not there to approve it.
-Stop calling it, say what you need, and wait.
+If `op` or a keychain read hangs or times out, it is waiting on a dialog. Stop calling it
+and record one twapp action naming the dialog.
 
 ## Verifying a change
 
