@@ -306,6 +306,7 @@ mod tests {
     use super::*;
     use crate::door;
     use crate::phone::tests::{other_app, reading, Fake, HOME};
+    use pk_cli_core::Reason;
     use pk_cli_mcp::conformance::{assert_conforms, assert_fits, call};
     use pk_cli_mcp::CALL_LIMIT;
     use serde_json::json;
@@ -427,6 +428,29 @@ mod tests {
 
         let unreadable = MyqTools {
             source: NoDoors(|| CliError::Upstream("dummy".into())),
+        };
+        let r = call(&unreadable, DOORS, json!({}));
+        assert!(r.is_error());
+        assert!(!r.text().contains(APP_OPEN), "{}", r.text());
+    }
+
+    /// An error with a typed reason is `CliError::Detailed`, which a pattern on the plain
+    /// variant does not see: the hint follows the kind under it.
+    #[test]
+    fn a_missing_door_with_a_reason_still_points_at_the_app_tool() {
+        let missing = MyqTools {
+            source: NoDoors(|| {
+                CliError::NotFound("dummy".into()).because(Reason::Provider("no-door"))
+            }),
+        };
+        let r = call(&missing, DOORS, json!({}));
+        assert!(r.is_error());
+        assert!(r.text().contains(APP_OPEN), "{}", r.text());
+
+        let unreadable = MyqTools {
+            source: NoDoors(|| {
+                CliError::Upstream("dummy".into()).because(Reason::Provider("no-door"))
+            }),
         };
         let r = call(&unreadable, DOORS, json!({}));
         assert!(r.is_error());
