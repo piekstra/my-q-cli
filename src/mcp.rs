@@ -287,7 +287,7 @@ impl<S: Source> MyqTools<S> {
 }
 
 fn fix_not_found(err: CliError, fix: String) -> ToolError {
-    let not_found = matches!(err, CliError::NotFound(_));
+    let not_found = matches!(err.base(), CliError::NotFound(_));
     let error = ToolError::from(err);
     if not_found {
         error.with_fix(fix)
