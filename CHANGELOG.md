@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 — 2026-12-30
+
+- Built on cli-common v0.60.0, up from v0.29.0: `self-update` re-signs with the Apple Development identity when the keychain has one, so an update no longer brings back a keychain dialog.
+- **A command that nobody watches no longer waits for ever for the keychain.** Without a terminal it ends after 60 seconds with exit 3 (`key_not_read`). Do not run it again at once, since each run raises another dialog: answer the dialog first. `MYQ_KEYCHAIN_WAIT` sets another wait in seconds, `0` for none.
+- cli-common's crates are AGPL-3.0-only from v0.38.1, so a binary built from this release links AGPL-3.0-only code. myq's own source stays MIT OR Apache-2.0.
+
 ## 0.2.1 — 2026-11-04
 
 - `auth logout --forget` says what it does not end whether or not the keychain held a connector token: a server on `$MYQ_MCP_TOKEN` never had an item to remove.

@@ -9,6 +9,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 
 [[package]]
+name = "aead"
+version = "0.5.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d122413f284cf2d62fb1b7db97e02edb8cda96d769b16e443a4f6195e35662b0"
+dependencies = [
+ "crypto-common 0.1.7",
+ "generic-array",
+]
+
+[[package]]
 name = "aes"
 version = "0.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -342,6 +352,17 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 
 [[package]]
 name = "chacha20"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c3613f74bd2eac03dad61bd53dbe620703d4371614fe0bc3b9f04dd36fe4e818"
+dependencies = [
+ "cfg-if",
+ "cipher",
+ "cpufeatures 0.2.17",
+]
+
+[[package]]
+name = "chacha20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
@@ -352,6 +373,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "chacha20poly1305"
+version = "0.10.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "10cd79432192d1c0f4e1a0fef9527696cc039165d729fb41b3f4f4f354c2dc35"
+dependencies = [
+ "aead",
+ "chacha20 0.9.1",
+ "cipher",
+ "poly1305",
+ "zeroize",
+]
+
+[[package]]
 name = "cipher"
 version = "0.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -359,6 +393,7 @@ checksum = "773f3b9af64447d2ce9850330c473515014aa235e6a783b02db81ff39e4a3dad"
 dependencies = [
  "crypto-common 0.1.7",
  "inout",
+ "zeroize",
 ]
 
 [[package]]
@@ -526,6 +561,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
 dependencies = [
  "generic-array",
+ "rand_core 0.6.4",
  "typenum",
 ]
 
@@ -1342,7 +1378,7 @@ dependencies = [
 
 [[package]]
 name = "my-q-cli"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "assert_cmd",
  "base64 0.23.1",
@@ -1476,6 +1512,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 
 [[package]]
+name = "opaque-debug"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c08d65885ee38876c4f86fa503fb49d7b507c2b62552df7c70b2fce627e06381"
+
+[[package]]
 name = "ordered-stream"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1522,21 +1564,34 @@ dependencies = [
 
 [[package]]
 name = "pk-cli-auth"
-version = "0.29.0"
-source = "git+https://github.com/piekstra/cli-common?tag=v0.29.0#0aa4887ae7313ae258a3283986b82d1bd4518a7b"
+version = "0.60.0"
+source = "git+https://github.com/piekstra/cli-common?tag=v0.60.0#9f96d038d39e3ed8db63ae7519f567761bec6177"
 dependencies = [
+ "chacha20poly1305",
  "clap",
+ "getrandom 0.4.3",
+ "pk-cli-config",
  "pk-cli-core",
  "pk-cli-secrets",
+ "pk-keyread",
  "serde",
  "serde_json",
+ "sha2 0.11.1",
+ "zeroize",
 ]
 
 [[package]]
+name = "pk-cli-buildinfo"
+version = "0.60.0"
+source = "git+https://github.com/piekstra/cli-common?tag=v0.60.0#9f96d038d39e3ed8db63ae7519f567761bec6177"
+
+[[package]]
 name = "pk-cli-config"
-version = "0.29.0"
-source = "git+https://github.com/piekstra/cli-common?tag=v0.29.0#0aa4887ae7313ae258a3283986b82d1bd4518a7b"
+version = "0.60.0"
+source = "git+https://github.com/piekstra/cli-common?tag=v0.60.0#9f96d038d39e3ed8db63ae7519f567761bec6177"
 dependencies = [
+ "clap",
+ "getrandom 0.4.3",
  "pk-cli-core",
  "serde",
  "serde_json",
@@ -1544,11 +1599,12 @@ dependencies = [
 
 [[package]]
 name = "pk-cli-core"
-version = "0.29.0"
-source = "git+https://github.com/piekstra/cli-common?tag=v0.29.0#0aa4887ae7313ae258a3283986b82d1bd4518a7b"
+version = "0.60.0"
+source = "git+https://github.com/piekstra/cli-common?tag=v0.60.0#9f96d038d39e3ed8db63ae7519f567761bec6177"
 dependencies = [
  "clap",
  "libc",
+ "pk-cli-buildinfo",
  "reqwest",
  "serde",
  "serde_json",
@@ -1556,8 +1612,8 @@ dependencies = [
 
 [[package]]
 name = "pk-cli-http"
-version = "0.29.0"
-source = "git+https://github.com/piekstra/cli-common?tag=v0.29.0#0aa4887ae7313ae258a3283986b82d1bd4518a7b"
+version = "0.60.0"
+source = "git+https://github.com/piekstra/cli-common?tag=v0.60.0#9f96d038d39e3ed8db63ae7519f567761bec6177"
 dependencies = [
  "clap",
  "pk-cli-core",
@@ -1567,8 +1623,8 @@ dependencies = [
 
 [[package]]
 name = "pk-cli-mcp"
-version = "0.29.0"
-source = "git+https://github.com/piekstra/cli-common?tag=v0.29.0#0aa4887ae7313ae258a3283986b82d1bd4518a7b"
+version = "0.60.0"
+source = "git+https://github.com/piekstra/cli-common?tag=v0.60.0#9f96d038d39e3ed8db63ae7519f567761bec6177"
 dependencies = [
  "bytes",
  "clap",
@@ -1588,18 +1644,20 @@ dependencies = [
 
 [[package]]
 name = "pk-cli-scrape"
-version = "0.29.0"
-source = "git+https://github.com/piekstra/cli-common?tag=v0.29.0#0aa4887ae7313ae258a3283986b82d1bd4518a7b"
+version = "0.60.0"
+source = "git+https://github.com/piekstra/cli-common?tag=v0.60.0#9f96d038d39e3ed8db63ae7519f567761bec6177"
 
 [[package]]
 name = "pk-cli-secrets"
-version = "0.29.0"
-source = "git+https://github.com/piekstra/cli-common?tag=v0.29.0#0aa4887ae7313ae258a3283986b82d1bd4518a7b"
+version = "0.60.0"
+source = "git+https://github.com/piekstra/cli-common?tag=v0.60.0#9f96d038d39e3ed8db63ae7519f567761bec6177"
 dependencies = [
  "clap",
+ "core-foundation 0.10.1",
  "keyring",
  "pk-cli-core",
  "rpassword",
+ "security-framework 3.7.0",
  "serde",
  "serde_json",
  "zeroize",
@@ -1607,16 +1665,28 @@ dependencies = [
 
 [[package]]
 name = "pk-cli-selfupdate"
-version = "0.29.0"
-source = "git+https://github.com/piekstra/cli-common?tag=v0.29.0#0aa4887ae7313ae258a3283986b82d1bd4518a7b"
+version = "0.60.0"
+source = "git+https://github.com/piekstra/cli-common?tag=v0.60.0#9f96d038d39e3ed8db63ae7519f567761bec6177"
 dependencies = [
  "clap",
  "flate2",
  "pk-cli-core",
+ "pk-keyread",
  "reqwest",
  "self-replace",
  "serde_json",
  "tar",
+]
+
+[[package]]
+name = "pk-keyread"
+version = "1.0.0"
+source = "git+https://github.com/piekstra/cli-common?tag=v0.60.0#9f96d038d39e3ed8db63ae7519f567761bec6177"
+dependencies = [
+ "core-foundation 0.10.1",
+ "libc",
+ "security-framework 3.7.0",
+ "zeroize",
 ]
 
 [[package]]
@@ -1637,6 +1707,17 @@ dependencies = [
  "pin-project-lite",
  "rustix",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "poly1305"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8159bd90725d2df49889a078b54f4f79e87f1f8a8444194cdca81d38f5393abf"
+dependencies = [
+ "cpufeatures 0.2.17",
+ "opaque-debug",
+ "universal-hash",
 ]
 
 [[package]]
@@ -1836,7 +1917,7 @@ version = "0.10.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "65c9fb96cbc91e3478eaae79a69fcd3f1ae4ad052e471fe6732fff548984b4af"
 dependencies = [
- "chacha20",
+ "chacha20 0.10.2",
  "getrandom 0.4.3",
  "rand_core 0.10.1",
 ]
@@ -2734,6 +2815,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "75cd3fb03d5288b3ba9a1ee103ac7e9cbb59f0b03d64f8ddfcc04dd42758a85d"
 dependencies = [
  "tinyvec",
+]
+
+[[package]]
+name = "universal-hash"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fc1de2c688dc15305988b563c3854064043356019f97a4b46276fe734c4f07ea"
+dependencies = [
+ "crypto-common 0.1.7",
+ "subtle",
 ]
 
 [[package]]
